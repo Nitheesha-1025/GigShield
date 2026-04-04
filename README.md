@@ -1,11 +1,9 @@
-# GigShield (Hackathon MVP)
+GigShield (Hackathon MVP)
 
-GigShield is an AI-inspired parametric insurance web app for Zepto/Blinkit delivery partners.  
+GigShield is an AI-inspired parametric insurance web platform for Zepto/Blinkit delivery partners.
 It auto-detects disruptions (rain, traffic, curfew), auto-creates claims, and computes dynamic payouts without manual claim filing.
 
-## 1) Project Folder Structure
-
-```text
+1) Project Folder Structure
 gigshield/
   backend/
     package.json
@@ -35,103 +33,128 @@ gigshield/
         DashboardPage.jsx
   mock-api-sample.json
   .gitignore
-```
+2) Backend (Express) Features
 
-## 2) Backend (Express) Features
+Auth: signup/login using email + password
 
-- Auth: signup/login using email + password
-- User profile stores name, zone, pincode, location (lat/lng), daily income, working hours
-- Policy subscriptions: Basic, Standard, Pro
-- Scenario trigger engine aligned to disruption table:
-  - Heavy Rain: rainfall > 35mm/hr for 2+ hours during shift
-  - Waterlogging: flooded zone + delivery drop > 70%
-  - Local Strike/Bandh: verified social alert in pincode cluster
-  - Curfew/Section 144: govt movement restriction in zone
-- Location-aware mock API adapters:
-  - weather API
-  - traffic API
-  - social event API
-  - govt alert API
-- Zero-touch claims:
-  - Auto-creates claim when trigger conditions are met
-- Dynamic payout:
-  - `payout = hourlyIncome * lostHours * severityFactor`
+User profile stores:
 
-### Main Endpoints
+name
+zone
+pincode
+location (lat/lng)
+daily income
+working hours
 
-- `POST /api/auth/signup`
-- `POST /api/auth/login`
-- `GET /api/profile`
-- `GET /api/plans`
-- `POST /api/policy/subscribe`
-- `GET /api/disruption`
-- `GET /api/claims`
-- `GET /api/mock-data` (fixed sample)
+Policy subscriptions:
 
-## 3) Frontend (React + Tailwind) Features
+Basic
+Standard
+Pro
 
-- Mobile-first fintech UI (purple + white)
-- Pages:
-  - Login / Signup
-  - Dashboard
-  - Insurance Plans
-  - Disruption Monitor
-  - Claims History
-  - Profile
-- Sidebar navigation (mobile-friendly)
-- Polling every 8 seconds for disruption simulation
-- Toast-style notifications when auto-claim is triggered
-- Loading states in monitor widgets
+Scenario trigger engine aligned to disruption table:
 
-## 4) Sample Mock API Data
+Heavy Rain
 
-Static sample is available in `mock-api-sample.json`.
+rainfall > 35mm/hr for 2+ hours during shift
+
+Waterlogging
+
+flooded zone + delivery drop > 70%
+
+Local Strike/Bandh
+
+verified social alert in pincode cluster
+
+Curfew / Section 144
+
+government movement restriction in zone
+
+Location-aware mock API adapters:
+
+weather API
+traffic API
+social event API
+government alert API
+
+Zero-touch claims
+
+Auto-creates claim when trigger conditions are met.
+
+Dynamic payout
+
+payout = hourlyIncome * lostHours * severityFactor
+Main Endpoints
+POST /api/auth/signup
+POST /api/auth/login
+GET /api/profile
+GET /api/plans
+POST /api/policy/subscribe
+GET /api/disruption
+GET /api/claims
+GET /api/mock-data (fixed sample)
+3) Frontend (React + Tailwind) Features
+
+Mobile-first fintech website UI (purple + white)
+
+Pages:
+
+Login / Signup
+Dashboard
+Insurance Plans
+Disruption Monitor
+Claims History
+Profile
+
+Features:
+
+Sidebar navigation (mobile-friendly)
+Polling every 8 seconds for disruption simulation
+Toast-style notifications when auto-claim is triggered
+Loading states in monitor widgets
+4) Sample Mock API Data
+
+Static sample is available in mock-api-sample.json.
 
 You can also fetch backend sample endpoint:
 
-```bash
 GET http://localhost:4000/api/mock-data
-```
 
-Example:
+Example data includes:
 
-See `mock-api-sample.json` for full payload including:
-- `apiSignals.weather`
-- `apiSignals.traffic`
-- `apiSignals.social`
-- `apiSignals.government`
-- `activeScenarios`
+apiSignals.weather
+apiSignals.traffic
+apiSignals.social
+apiSignals.government
+activeScenarios
 
-## 5) Step-by-Step Setup Instructions
+See mock-api-sample.json for the full payload.
 
-### Prerequisites
-
-- Node.js 18+
-
-### Start Backend
-
-```bash
+5) Step-by-Step Setup Instructions
+Prerequisites
+Node.js 18+
+Start Backend
 cd backend
 npm install
 npm run dev
-```
 
-Backend runs on `http://localhost:4000`.
+Backend runs on:
 
-### Start Frontend
-
-```bash
+http://localhost:4000
+Start Frontend
 cd frontend
 npm install
 npm run dev
-```
 
-Frontend runs on `http://localhost:5173` (default Vite port).
+Frontend runs on:
 
-## Demo Flow (Suggested)
+http://localhost:5173
 
-1. Sign up with zone, pincode, location coordinates, income and hours.
-2. Subscribe to a plan in Insurance Plans.
-3. Open Dashboard/Disruption Monitor and wait for polling updates.
-4. When trigger appears, claim is auto-created with scenario-specific severity multiplier.
-5. Check Claims History for payout + status.
+(default Vite port)
+
+Demo Flow (Suggested)
+Sign up with zone, pincode, location coordinates, income and hours.
+Subscribe to a plan in Insurance Plans.
+Open Dashboard / Disruption Monitor and wait for polling updates.
+When a trigger appears, a claim is automatically created with a scenario-specific severity multiplier.
+Check Claims History for payout details and claim status.
